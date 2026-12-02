@@ -1,0 +1,6 @@
+{
+  "appId": "com.fibla.galacticsurvivors",
+  "appName": "Galactic Survivors",
+  "webDir": "www",
+  "android": { "backgroundColor": "#05060f" }
+}
