@@ -909,7 +909,7 @@ window.__gs={get G(){return G},get P(){return P},get E(){return enemies},get pic
 <script>
 (()=>{const bar=document.getElementById('bootBar'),txt=document.getElementById('bootTxt');
  const imgs=['ciudad','fabrica','pantano','luna','marte','hielo','volcan','nave','neon','cristal'].map(m=>'a/'+m+'_card.webp').concat(['a/ciudad_suelo.webp','a/ciudad_atlas.webp','a/ciudad_enem.webp']);
- const glbs=['glb_soldado.js','glb_caballero.js','glb_quitina.js','glb_antorcha.js','glb_boom.js','glb_tesla.js','glb_mente.js','glb_comp.js'];
+ const glbs=['glb_soldado.js','glb_caballero.js','glb_quitina.js','glb_antorcha.js','glb_boom.js','glb_tesla.js','glb_mente.js','glb_prisma.js','glb_comp.js'];
  const total=imgs.length+glbs.length+2;let done=0,t0=performance.now();
  const tick=(m)=>{done++;bar.style.width=Math.min(100,done/total*100)+'%';if(m)txt.textContent=m};
  imgs.forEach(s=>{const i=new Image();i.onload=i.onerror=()=>tick('Cargando mapas…');i.src=s});
