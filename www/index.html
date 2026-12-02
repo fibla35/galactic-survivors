@@ -162,6 +162,7 @@ const HEROES=[
  {id:'tesla',n:'Tesla',f:'V',w:'rayo',hp:95,spd:114,sk:'+2 saltos del rayo'},
  {id:'mente',n:'Mente',f:'A',w:'tele',hp:95,spd:112,sk:'Empuja más lejos y aturde 0,5 s'},
  {id:'prisma',n:'Prisma',f:'V',w:'laser',hp:100,spd:112,sk:'Láser un 20 % más largo'},
+ {id:'veneno',n:'Veneno',f:'A',w:'acido',hp:115,spd:100,sk:'Charcos de ácido un 25 % más grandes'},
  {id:'quitina',n:'Guerrero Quitina',f:'A',w:'latigo',hp:90,spd:122,sk:'Garras un 25 % más largas; cada golpe cura 1 de vida (máx. 3)'}];
 const WD={
  rifle:{n:'Metralleta de plasma',f:'R',ev:'cargador',en:'Tormenta de plasma',d:'Ráfaga rápida al enemigo más cercano',ed:'Ráfaga continua que atraviesa'},
@@ -428,7 +429,7 @@ const WU={
   fx.push({k:'wave',x:P.x,y:P.y-8,r:R,t:.4,T:.4});AU.s('ui')},
  acido(w,dt){w.t-=dt;if(w.t>0)return;w.t=1.7*S.cd;const n=(w.ev?3:1+(w.l>=3)+(w.l>=5))+S.proj;
   for(let i=0;i<n;i++){const e=randNear(280);const tx=e?e.x:P.x+rnd(-160,160),ty=e?e.y:P.y+rnd(-160,160);
-   bullets.push({arc:1,x:P.x,y:P.y,sx:P.x,sy:P.y,tx,ty,t:0,T:.45/S.ps,r:6,col:'#a6ff3a',spr:'gx_a0',sw:26,on:(x,y)=>puddles.push({x,y,r:(w.ev?75:36+5*w.l)*S.area,life:(w.ev?6:3)*S.ps,tk:0,dmg:(w.ev?8:5)*lvM(w,.3),slow:w.ev})})}}};
+   bullets.push({arc:1,x:P.x,y:P.y,sx:P.x,sy:P.y,tx,ty,t:0,T:.45/S.ps,r:6,col:'#a6ff3a',spr:'gx_a0',sw:26,on:(x,y)=>puddles.push({x,y,r:(w.ev?75:36+5*w.l)*S.area*(hero.id==='veneno'?1.25:1),life:(w.ev?6:3)*S.ps,tk:0,dmg:(w.ev?5.5:2.6)*lvM(w,.4),slow:w.ev})})}}};
 function updComp(dt){const c=G.comp,l=c.l,n=1+(l>=5);while(c.u.length<n)c.u.push({x:P.x+rnd(-30,30),y:P.y+rnd(-30,30),cd:rnd(0,.5),st:0,a:rnd(0,TAU),ph:0,face:1,tx:0,ty:0,jt:0});
  c.u.forEach((u,i)=>{
   if(c.id==='perro'){const e=nearest(P.x,P.y,240);const sp=230+15*l;let tx,ty;
@@ -836,8 +837,8 @@ function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#070b16';ctx.fi
   if(w.id==='sierras'&&w.n){for(let i=0;i<w.n;i++){const p=sawP(w,i,w.n);shp(p.x,p.y+8,10*S.area);drawSaw(p.x,p.y-6,15*S.area,w.ev,G.t,i)}}
   if(w.id==='drones'){const n=2+(w.l>=3)+(w.l>=5);for(let i=0;i<n;i++){const p=droneP(w,i,n),e=nearest(p.x,p.y,300);drawDrone(p.x,p.y-14,G.t,i,e?Math.atan2(e.y-p.y,e.x-p.x):0)}}}
  // jugador
- {let aim=Math.atan2(P.fy,P.fx);let aimOn=false;if(hero.id==='soldado'||hero.id==='boom'||hero.id==='antorcha'||hero.id==='caballero'||hero.id==='tesla'){const e=nearest(P.x,P.y,hero.id==='boom'?300:hero.id==='antorcha'?220:440);if(e){aim=Math.atan2(e.y-(P.y-14),e.x-P.x);aimOn=true}}
- ctx.globalAlpha=P.inv>0&&(G.t*20|0)%2?.5:1;const H3=window.Hero3D;if(H3){const mv=Math.atan2(P.fy,P.fx),a3=(hero.id==='soldado'||hero.id==='boom'||hero.id==='antorcha'||hero.id==='caballero'||hero.id==='tesla')?aim:mv,cv3=H3.render(hero.id,a3,mv,P.mv,P.ph,P.flash,P.atk,G.t,aimOn),sz=H3.px/H3.unit*44;
+ {let aim=Math.atan2(P.fy,P.fx);let aimOn=false;if(hero.id==='soldado'||hero.id==='boom'||hero.id==='antorcha'||hero.id==='caballero'||hero.id==='tesla'||hero.id==='prisma'||hero.id==='veneno'){const e=nearest(P.x,P.y,hero.id==='boom'?300:hero.id==='antorcha'?220:440);if(e){aim=Math.atan2(e.y-(P.y-14),e.x-P.x);aimOn=true}}
+ ctx.globalAlpha=P.inv>0&&(G.t*20|0)%2?.5:1;const H3=window.Hero3D;if(H3){const mv=Math.atan2(P.fy,P.fx),a3=(hero.id==='soldado'||hero.id==='boom'||hero.id==='antorcha'||hero.id==='caballero'||hero.id==='tesla'||hero.id==='prisma'||hero.id==='veneno')?aim:mv,cv3=H3.render(hero.id,a3,mv,P.mv,P.ph,P.flash,P.atk,G.t,aimOn),sz=H3.px/H3.unit*44;
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x,P.y+12,14,5,0,0,TAU);ctx.fill();
   ctx.drawImage(cv3,P.x-H3.footX/H3.px*sz,P.y+12-H3.footY/H3.px*sz,sz,sz);if(P.sh>0)spr('gx_u8',P.x,P.y-14,64,0,.55+.2*Math.sin(G.t*8));if(P.sp>0&&P.mv&&Math.random()<.5)parts.push({x:P.x+rnd(-8,8),y:P.y+8,vx:-P.fx*40,vy:-P.fy*40,t:.3,col:'#7fe7ff',s:4});if(P.rg>0){ctx.strokeStyle='rgba(255,70,70,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(P.x,P.y+10,22,8,0,0,TAU);ctx.stroke()}}else drawHero(ctx,hero.id,P.x,P.y+12,G.t,P.mv,P.ph,aim,P.flash,P.atk,P.face);ctx.globalAlpha=1}
  ctx.fillStyle='#000';ctx.fillRect(P.x-18,P.y+18,36,5);ctx.fillStyle=P.hp/S.maxhp>.3?'#5bff8a':'#ff4d6a';ctx.fillRect(P.x-18,P.y+18,36*P.hp/S.maxhp,5);
@@ -909,7 +910,7 @@ window.__gs={get G(){return G},get P(){return P},get E(){return enemies},get pic
 <script>
 (()=>{const bar=document.getElementById('bootBar'),txt=document.getElementById('bootTxt');
  const imgs=['ciudad','fabrica','pantano','luna','marte','hielo','volcan','nave','neon','cristal'].map(m=>'a/'+m+'_card.webp').concat(['a/ciudad_suelo.webp','a/ciudad_atlas.webp','a/ciudad_enem.webp']);
- const glbs=['glb_soldado.js','glb_caballero.js','glb_quitina.js','glb_antorcha.js','glb_boom.js','glb_tesla.js','glb_mente.js','glb_prisma.js','glb_comp.js'];
+ const glbs=['glb_soldado.js','glb_caballero.js','glb_quitina.js','glb_antorcha.js','glb_boom.js','glb_tesla.js','glb_mente.js','glb_prisma.js','glb_veneno.js','glb_comp.js'];
  const total=imgs.length+glbs.length+2;let done=0,t0=performance.now();
  const tick=(m)=>{done++;bar.style.width=Math.min(100,done/total*100)+'%';if(m)txt.textContent=m};
  imgs.forEach(s=>{const i=new Image();i.onload=i.onerror=()=>tick('Cargando mapas…');i.src=s});
