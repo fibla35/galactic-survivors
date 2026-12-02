@@ -163,7 +163,7 @@ const HEROES=[
  {id:'tesla',n:'Tesla',f:'V',w:'rayo',hp:95,spd:114,sk:'+2 saltos del rayo'},
  {id:'prisma',n:'Prisma',f:'V',w:'laser',hp:100,spd:112,sk:'Láser un 20 % más largo'},
  {id:'mente',n:'Mente',f:'A',w:'tele',hp:95,spd:112,sk:'Empuja más lejos y aturde 0,5 s'},
- {id:'quitina',n:'Guerrero Quitina',f:'A',w:'latigo',hp:90,spd:122,sk:'Garras un 25 % más largas; cada golpe cura 1 de vida (máx. 3)'},
+ {id:'quitina',n:'Guerrera Quitina',f:'A',w:'latigo',hp:90,spd:122,sk:'Garras un 25 % más largas; cada golpe cura 1 de vida (máx. 3)'},
  {id:'veneno',n:'Veneno',f:'A',w:'acido',hp:115,spd:100,sk:'Charcos de ácido un 25 % más grandes'}];
 const WD={
  rifle:{n:'Metralleta de plasma',f:'R',ev:'cargador',en:'Tormenta de plasma',d:'Ráfaga rápida al enemigo más cercano',ed:'Ráfaga continua que atraviesa'},
@@ -222,6 +222,7 @@ const EXPL={volcan:{pr:[3]},nave:{pr:[3]},neon:{pr:[2]},cristal:{pr:[3]},marte:{
 let MAP=MAPS[0];const OBS=.3,MKS=.2,GW=380,IM={};
 function img(n){let i=IM[n];if(!i){i=IM[n]=new Image();i.src='a/'+n+'.webp'}return i}
 function ok(i){return i&&i.complete&&i.naturalWidth>0}
+const BOSSN={ciudad:'Titán de la Plaga',fabrica:'Gran Forjador',pantano:'Reina del Pantano',luna:'Guardián Lunar',marte:'Bestia de las Dunas',hielo:'Coloso Glacial',volcan:'Dragón de Magma',nave:'Mente Colmena',neon:'Mecha de Neón',cristal:'Gólem de Cristal'};
 const BOSS3D=['ciudad','fabrica','pantano','luna','neon','marte','hielo','volcan','nave','cristal'],BLD={};function loadBoss3D(id){if(!BOSS3D.includes(id)||BLD[id])return;BLD[id]=1;const s=document.createElement('script');s.src='glb_boss_'+id+'.js';s.onload=()=>{const f=()=>window.Hero3D&&window.Hero3D.loadBosses?window.Hero3D.loadBosses():setTimeout(f,300);f()};document.body.appendChild(s)}
 ['pu0','pu1','pu2','pu3','pu4','pu5','pu6','pu7','gx_u0','gx_u2','gx_u4','gx_u5','gx_b1','gx_b5','gx_u8','gx_k8','gx_k11','gx_k12','gx_k13','gx_k14','gx_u6','gx_b15','gx_a0','gx_a3','gx_a4','gx_a5','gx_h0','gx_h1','gx_h2','gx_h4','gx_h6','gx_i0','gx_i13','gx_i2','gx_i3','gx_i4','gx_k0','gx_k1','gx_k2','gx_k6','gx_k7','gx_k9','gx_x0','gx_x1','gx_x15','gx_x2','gx_x3','gx_x5','gx_x6'].forEach(n=>img(n));
 function preload(m){loadBoss3D(m.id);img(m.id+'_suelo');for(let k=0;k<3;k++)img(m.id+'_p'+k);const md=MD(m.id);img(md.ob[0].a);if(md.ob2)img(md.ob2[0].a);img(m.id+'_enem');0}
@@ -301,7 +302,7 @@ function spawnLoop(dt){
  ev(240,()=>ring(44,'runner','¡Estampida!'));ev(320,()=>{spawn('mini');banner('¡Mini jefe!')});
  ev(400,()=>ring(50,'tank','¡Muro de escarabajos!'));ev(480,()=>{spawn('mini');spawn('mini');banner('¡Dos mini jefes!')});
  ev(540,()=>ring(60,'grunt','¡Enjambre final!'));
- ev(600,()=>{G.boss=spawn('boss');banner('¡JEFE: Coloso de la Colmena!');$('bb').style.display='block'});
+ ev(600,()=>{G.boss=spawn('boss');banner('¡JEFE: '+(BOSSN[MAP.id]||'Coloso de la Colmena')+'!');$('bb').style.display='block'});
 }
 function ring(n,ty,msg){const R=viewR()+10;for(let i=0;i<n;i++){const a=i/n*TAU;spawn(ty,P.x+Math.cos(a)*R,P.y+Math.sin(a)*R)}banner(msg)}
 function banner(s){const b=$('ban');b.textContent=s;b.style.opacity=1;bannerT=2.2}
