@@ -207,10 +207,14 @@ function poseRig(rg,moving,p,t,k,aimOn,aimArm){const B=rg.B,r=rg.rest,A=moving?.
 // modelos GLB (Meshy): sustituyen al modelo hecho con código cuando cargan
 const GLBS={quitina:'a/quitina.glb',antorcha:'a/antorcha.glb',boom:'',tesla:'',mente:'',caballero:'',soldado:''};
 const ANT=base();HE.antorcha=ANT;HE.boom=base();HE.tesla=base();HE.mente=base();
-function useGLB(id,g){const H=HE[id],m=g.scene;toonify(m);if(RIGS[id]&&!(g.animations&&g.animations.length))H.rig=autoRig(m,RIGS[id]);outline(m,.012);const bx=new THREE.Box3().setFromObject(m),sz=bx.getSize(new THREE.Vector3()),k=1.75/sz.y;
+const PBR={soldado:1,antorcha:1,boom:1,caballero:1,tesla:1};
+{const es=new THREE.Scene(),sg=new THREE.SphereGeometry(10,32,16),cols=[],p=sg.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i)/10,c=y>0?0.55+0.45*y:0.32+0.12*(1+y);cols.push(c,c*1.0,c*1.04)}sg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+ es.add(new THREE.Mesh(sg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));const L=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));L.position.set(-4,7,6);L.lookAt(0,0,0);es.add(L);
+ const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(es,.04).texture;scene.environmentIntensity=.55}
+function useGLB(id,g){const H=HE[id],m=g.scene;if(!PBR[id])toonify(m);if(RIGS[id]&&!(g.animations&&g.animations.length))H.rig=autoRig(m,RIGS[id]);outline(m,.012);const bx=new THREE.Box3().setFromObject(m),sz=bx.getSize(new THREE.Vector3()),k=1.75/sz.y;
  m.scale.setScalar(k);m.position.set(-(bx.min.x+sz.x/2)*k,-bx.min.y*k,-(bx.min.z+sz.z/2)*k);
- m.traverse(o=>{if(o.isMesh&&o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(q=>{if('metalness' in q){q.metalness=Math.min(q.metalness,.15);q.roughness=Math.max(q.roughness,.6)}})}});
- const w=new THREE.Group(),inner=new THREE.Group(),fix=new THREE.Group();fix.rotation.y=(RIGS[id]&&RIGS[id].rot)||0;fix.add(m);inner.add(fix);w.add(inner);H.root.add(w);H.glb=w;H.inner=inner;H.lower.visible=H.upper.visible=false;
+ if(!PBR[id])m.traverse(o=>{if(o.isMesh&&o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(q=>{if('metalness' in q){q.metalness=Math.min(q.metalness,.15);q.roughness=Math.max(q.roughness,.6)}})}});
+ const w=new THREE.Group(),inner=new THREE.Group(),fix=new THREE.Group();fix.rotation.y=(RIGS[id]&&RIGS[id].rot)||0;fix.add(m);inner.add(fix);w.add(inner);H.root.add(w);H.glb=w;H.inner=inner;H.pbr=!!PBR[id];H.lower.visible=H.upper.visible=false;
  if(g.animations&&g.animations.length){H.mixer=new THREE.AnimationMixer(m);const find=r=>g.animations.find(a=>r.test(a.name));
   H.walk=find(/walk|run|caminar|correr/i)||g.animations[0];H.idle=find(/idle|stand|reposo/i);H.act=null}
  window.dispatchEvent(new Event('hero3d'))}
@@ -258,7 +262,7 @@ window.Hero3D={canvas:R.domElement,px:PX,setRes(p){if(p===this.px)return;R.setSi
   const f=fl>0?.9:0;if(f!==B.fl){B.fl=f;for(const q of B.ms)if(q.emissive){q.emissive.setRGB(f,f,f);q.emissiveIntensity=f?1:0}}
   R.render(scene,cam);return R.domElement},
  render(id,aim,move,moving,ph,fl,atk,t,aimOn){
-  for(const k in BO)BO[k].root.visible=false;for(const k in HE)HE[k].root.visible=k===id;const H=HE[id];amb.intensity=H.glb?1.25:.62;const dt=Math.min(.1,Math.max(0,t-lastT));lastT=t;
+  for(const k in BO)BO[k].root.visible=false;for(const k in HE)HE[k].root.visible=k===id;const H=HE[id];amb.intensity=H.pbr?.55:H.glb?1.25:.62;const dt=Math.min(.1,Math.max(0,t-lastT));lastT=t;
   const ya=yaw(aim);let ym=yaw(move),p=ph,d=Math.atan2(Math.sin(ym-ya),Math.cos(ym-ya));
   if(Math.abs(d)>1.9){ym+=Math.PI;p=-ph;d=Math.atan2(Math.sin(ym-ya),Math.cos(ym-ya))}
   H.upper.rotation.y=ya;H.lower.rotation.y=moving?ya+Math.max(-1.2,Math.min(1.2,d)):ya;
