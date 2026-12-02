@@ -104,6 +104,53 @@ legPair(QT,.5,.14,.08,.12,k=>{cyl(k,.08,.065,.2,QP,0,-.12,0)},QD,(k,s)=>{cone(k,
 }
 
 const HE={soldado:SOL,caballero:KN,quitina:QT};
+// ===== PRISMA (Voltempire · androide pistolera, hecha por código con detalle) =====
+function rbox(p,w,h,d,c,x,y,z,bv=.03,gl){const sh=new THREE.Shape(),hw=w/2-bv,hh=h/2-bv;sh.moveTo(-hw,-hh);sh.lineTo(hw,-hh);sh.lineTo(hw,hh);sh.lineTo(-hw,hh);sh.closePath();
+ const g=new THREE.ExtrudeGeometry(sh,{depth:Math.max(.001,d-bv*2),bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:3,curveSegments:4});g.translate(0,0,-(d-bv*2)/2);g.computeVertexNormals();
+ const m=new THREE.Mesh(g,gl?G(c):M(c));m.position.set(x,y,z);p.add(m);if(!gl){const o=new THREE.Mesh(g,OUTM);o.scale.set(1+OT*2/w,1+OT*2/h,1+OT*2/d);m.add(o)}return m}
+function gem(p,r,c,x,y,z,sy=1.6){const g=new THREE.OctahedronGeometry(r,0);const m=new THREE.Mesh(g,G(c));m.scale.set(1,sy,1);m.position.set(x,y,z);p.add(m);const o=new THREE.Mesh(g,OUTM);o.scale.setScalar(1.18);m.add(o);
+ const h=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55}));h.scale.set(.35,.5,.35);h.position.set(-r*.25,r*.3,r*.35);m.add(h);return m}
+const PW=0xf3f5f8,PW2=0xc9d1dc,PO=0xff8a1e,PO2=0xd9650a,PG=0x3b4150,PG2=0x2a2e38,PC=0x5ff2ff,PF=0xe9eef5;
+const PRI=base();
+for(const s of[-1,1]){const hip=new THREE.Group();hip.position.set(s*.115,.5,0);PRI.lower.add(hip);
+ cap(hip,.07,.12,PG,0,-.1,0);rbox(hip,.15,.1,.17,PW,0,-.06,.01,.03);rbox(hip,.155,.03,.175,PO,0,-.1,.01,.01);
+ const knee=new THREE.Group();knee.position.y=-.2;hip.add(knee);
+ sph(knee,.07,PO,0,0,.04).scale.set(1,1,.8);
+ const sh=rbox(knee,.15,.2,.16,PW,0,-.13,.0,.04);sh.scale.set(1,1,1);rbox(knee,.035,.16,.02,PO,0,-.13,.085,.008);box(knee,.02,.07,.02,PC,s*.077,-.14,0,true);
+ rbox(knee,.17,.1,.25,PW,0,-.27,.04,.04);rbox(knee,.175,.04,.26,PG2,0,-.31,.04,.015);rbox(knee,.12,.035,.06,PO,0,-.24,.15,.012);
+ PRI.legs.push({hip,knee,s})}
+{const u=PRI.upper;u.position.y=.5;
+ rbox(u,.3,.11,.22,PG,0,.03,0,.03);for(const s of[-1,1]){const pl=rbox(u,.13,.12,.05,PO,s*.1,-.02,.1,.02);pl.rotation.z=s*.12}box(u,.07,.06,.03,PC,0,.03,.12,true);
+ cyl(u,.12,.14,.1,PG2,0,.12,0);
+ const ch=rbox(u,.4,.3,.28,PW,0,.31,0,.07);rbox(u,.3,.14,.29,PW2,0,.21,0,.05);
+ rbox(u,.2,.17,.05,PO,0,.32,.135,.03);gem(u,.065,PC,0,.32,.17,1.3);arc(u,.085,.012,Math.PI*2,PO2,false).position.set(0,.32,.155);
+ for(const s of[-1,1]){const ln=box(u,.09,.018,.02,PC,s*.13,.42,.14,true);ln.rotation.z=-s*.35}
+ rbox(u,.2,.16,.07,PG,0,.31,-.16,.025);for(const s of[-1,1]){cyl(u,.04,.05,.1,PG2,s*.08,.2,-.22);sph(u,.035,PC,s*.08,.15,-.22,true)}
+ cyl(u,.1,.12,.06,PO,0,.47,0);
+ for(const s of[-1,1]){const pd=sph(u,.13,PW,s*.27,.42,0);pd.scale.set(1.05,.78,1.05);const tr=arc(u,.12,.016,Math.PI*2,PO,false);tr.rotation.x=Math.PI/2;tr.position.set(s*.27,.39,0);gem(u,.035,PC,s*.33,.5,0,2.2).rotation.z=-s*.5}
+ const h=new THREE.Group();h.position.y=.72;u.add(h);PRI.head=h;
+ const face=sph(h,.205,0x262d3d,0,-.025,.04);face.scale.set(.97,1.02,.95);
+ shell(h,.245,PW,Math.PI/2+.92,Math.PI*2-1.84,0,2.05,0,.02,0);for(const s2 of[-1,1]){const ck=rbox(h,.05,.12,.12,PO,s2*.19,-.1,.1,.02);ck.rotation.y=s2*.5}
+ shell(h,.248,PO,Math.PI*1.5-.13,.26,0,1.75,0,.02,0);
+ {const vb=arc(h,.215,.016,2.3,PO,false);vb.rotation.set(-.25,0,Math.PI/2-1.15);vb.position.set(0,.08,.04);vb.rotation.order='YXZ';vb.rotation.y=0}
+ for(const s of[-1,1]){const e=sph(h,.062,0x1d9fc0,s*.085,.0,.185,true);e.scale.set(1.3,.6,.5);e.rotation.z=s*.34;const e2=sph(h,.048,PC,s*.085,.003,.2,true);e2.scale.set(1.3,.52,.5);e2.rotation.z=s*.34;const e3=sph(h,.026,0xe8ffff,s*.085,.004,.215,true);e3.scale.set(1.3,.5,.5);e3.rotation.z=s*.34;
+  const br=box(h,.11,.02,.02,PO,s*.085,.055,.2,true);br.rotation.z=s*.45}
+ box(h,.07,.012,.012,PC,0,-.1,.2,true);for(const s of[-1,1])box(h,.012,.03,.012,PC,s*.035,-.09,.2,true);
+ for(const s of[-1,1]){cyl(h,.07,.07,.07,PG,s*.23,0,0).rotation.z=Math.PI/2;sph(h,.03,PC,s*.27,0,0,true)}
+ const cr=new THREE.Group();cr.position.set(0,.2,-.05);h.add(cr);
+ const crys=[[0,.04,0,.05,2.4,-.2],[0,0,-.1,.05,2.6,-.7],[0,-.08,-.17,.045,2.6,-1.1],[0,-.2,-.2,.04,2.6,-1.4],[0,-.32,-.19,.033,2.4,-1.6]];
+ crys.forEach(([x,y,z,r,sy,rx])=>{const g=gem(cr,r,PC,x,y,z,sy);g.rotation.x=rx});
+ for(const s of[-1,1])gem(cr,.03,0x9ffaff,s*.06,-.02,-.06,2.2).rotation.set(-.8,0,s*.4);
+ limb(u,[-.27,.38,0],[-.33,.14,.05],.055,PG);rbox(u,.11,.15,.11,PW,-.335,.15,.05,.03);rbox(u,.115,.03,.115,PO,-.335,.21,.05,.01);sph(u,.055,PG2,-.335,.05,.06);
+ const ar=new THREE.Group();ar.position.set(.27,.4,0);u.add(ar);PRI.arm=ar;
+ limb(ar,[0,0,0],[.04,-.24,.06],.055,PG);rbox(ar,.11,.14,.11,PW,.04,-.2,.06,.03);rbox(ar,.115,.03,.115,PO,.04,-.15,.06,.01);sph(ar,.055,PG2,.04,-.29,.08);
+ const gun=new THREE.Group();gun.position.set(.04,-.3,.1);ar.add(gun);PRI.gun=gun;
+ rbox(gun,.09,.11,.36,PW,0,0,.12,.03);rbox(gun,.095,.04,.22,PO,0,.045,.1,.012);box(gun,.02,.02,.26,PC,.05,-.01,.12,true);
+ rbox(gun,.06,.12,.06,PG,0,-.1,.01,.015);rbox(gun,.07,.07,.12,PG2,0,.0,-.1,.02);
+ cyl(gun,.035,.045,.08,PG,0,0,.33).rotation.x=Math.PI/2;const pr=gem(gun,.055,PC,0,0,.4,1.5);pr.rotation.x=Math.PI/2;
+ PRI.fl=[sph(gun,.1,0xc8f8ff,0,0,.5,true),sph(gun,.05,0xffffff,0,0,.47,true)];PRI.fl[0].scale.set(1,1,2)}
+HE.prisma=PRI;
+
 // ---- auto-rig por código para modelos sin esqueleto ----
 const sst=(a,b,x)=>{let t=(x-a)/(b-a);t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 function segD(p,a,b){const ab=b.clone().sub(a),t=Math.max(0,Math.min(1,p.clone().sub(a).dot(ab)/ab.lengthSq()));return p.distanceTo(a.clone().addScaledVector(ab,t))}
