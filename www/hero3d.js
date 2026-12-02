@@ -107,10 +107,10 @@ const HE={soldado:SOL,caballero:KN,quitina:QT};
 // ---- auto-rig por código para modelos sin esqueleto ----
 const sst=(a,b,x)=>{let t=(x-a)/(b-a);t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 function segD(p,a,b){const ab=b.clone().sub(a),t=Math.max(0,Math.min(1,p.clone().sub(a).dot(ab)/ab.lengthSq()));return p.distanceTo(a.clone().addScaledVector(ab,t))}
-const RIGS={antorcha:{pel:[.01,.38,0],chest:[.01,.56,0],head:[.01,.77,0],hipL:[-.09,.37,.01],kneeL:[-.1,.2,.02],footL:[-.09,.03,.03],hipR:[.11,.37,.01],kneeR:[.11,.2,.02],footR:[.13,.03,.03],shL:[-.15,.67,0],shR:[.17,.67,0],arm:.15,cx:.01,lo:.3,lg:.36,cb:.54,hd:.73,ah:.72},quitina:{pel:[0,.34,0],chest:[0,.48,0],head:[0,.7,0],hipL:[-.12,.32,0],kneeL:[-.12,.17,0],footL:[-.15,.03,.02],hipR:[.12,.32,0],kneeR:[.12,.17,0],footR:[.15,.03,.02],shL:[-.2,.57,0],shR:[.2,.57,0],arm:.16,lo:.12,lg:.32,cb:.47,hd:.64,ah:.62},boom:{pel:[-.01,.33,0],chest:[-.01,.5,0],head:[-.01,.72,0],hipL:[-.12,.31,.01],kneeL:[-.12,.16,.02],footL:[-.12,.03,.03],hipR:[.1,.31,.01],kneeR:[.1,.16,.02],footR:[.1,.03,.03],shL:[-.22,.6,0],shR:[.2,.6,0],arm:.2,cx:-.01,lo:.12,lg:.3,cb:.5,hd:.68,ah:.64,aimArm:'armR'},
+const RIGS={antorcha:{pel:[.01,.38,0],chest:[.01,.56,0],head:[.01,.77,0],hipL:[-.09,.37,.01],kneeL:[-.1,.2,.02],footL:[-.09,.03,.03],hipR:[.11,.37,.01],kneeR:[.11,.2,.02],footR:[.13,.03,.03],shL:[-.15,.67,0],shR:[.17,.67,0],arm:.15,cx:.01,lo:.3,lg:.36,cb:.54,hd:.73,ah:.72},quitina:{pel:[0,.34,0],chest:[0,.48,0],head:[0,.7,0],hipL:[-.12,.32,0],kneeL:[-.12,.17,0],footL:[-.15,.03,.02],hipR:[.12,.32,0],kneeR:[.12,.17,0],footR:[.15,.03,.02],shL:[-.2,.57,0],shR:[.2,.57,0],arm:.16,lo:.12,lg:.32,cb:.47,hd:.64,ah:.62},boom:{pel:[-.01,.33,0],chest:[-.01,.5,0],head:[-.01,.72,0],hipL:[-.12,.31,.01],kneeL:[-.12,.16,.02],footL:[-.12,.03,.03],hipR:[.1,.31,.01],kneeR:[.1,.16,.02],footR:[.1,.03,.03],shL:[-.22,.6,0],shR:[.2,.6,0],arm:.2,cx:-.01,lo:.12,lg:.3,cb:.5,hd:.68,ah:.64,la:.17,lz:-.03,aimArm:'armR'},
  tesla:{pel:[0,.35,0],chest:[0,.5,0],head:[0,.72,0],hipL:[-.14,.33,0],kneeL:[-.14,.17,.01],footL:[-.15,.03,.01],hipR:[.13,.33,0],kneeR:[.13,.17,.01],footR:[.15,.03,.01],shL:[-.21,.57,0],shR:[.21,.57,0],arm:.2,lo:.12,lg:.33,cb:.5,hd:.66,ah:.63},
  caballero:{pel:[0,.33,0],chest:[0,.5,0],head:[0,.75,0],hipL:[-.1,.31,.01],kneeL:[-.1,.16,.02],footL:[-.1,.03,.03],hipR:[.11,.31,.01],kneeR:[.11,.16,.02],footR:[.11,.03,.03],shL:[-.22,.66,0],shR:[.23,.66,0],arm:.175,lo:.3,lg:.3,cb:.5,hd:.72,ah:.7},
- soldado:{pel:[0,.4,0],chest:[0,.57,0],head:[0,.78,0],hipL:[-.11,.39,.01],kneeL:[-.11,.21,.02],footL:[-.12,.03,.03],hipR:[.11,.39,.01],kneeR:[.11,.21,.02],footR:[.12,.03,.03],shL:[-.17,.68,0],shR:[.17,.68,0],arm:.145,lo:.3,lg:.38,cb:.55,hd:.74,ah:.72,aimArm:'armL'},
+ soldado:{pel:[0,.4,0],chest:[0,.57,0],head:[0,.78,0],hipL:[-.11,.39,.01],kneeL:[-.11,.21,.02],footL:[-.12,.03,.03],hipR:[.11,.39,.01],kneeR:[.11,.21,.02],footR:[.12,.03,.03],shL:[-.17,.68,0],shR:[.17,.68,0],arm:.145,lo:.13,lg:.38,cb:.55,hd:.74,ah:.72,la:.165,lz:-1,aimArm:'armL'},
  mente:{pel:[.02,.3,0],chest:[.02,.47,0],head:[.02,.66,0],hipL:[-.12,.28,0],kneeL:[-.14,.14,-.01],footL:[-.14,.03,.03],hipR:[.15,.28,0],kneeR:[.17,.14,-.01],footR:[.17,.03,.03],shL:[-.22,.55,0],shR:[.21,.55,0],arm:.215,lo:.1,lg:.28,cb:.47,hd:.62,ah:.6}};
 function autoRig(root,J){let src=null;root.traverse(o=>{if(o.isMesh&&!src)src=o});root.updateMatrixWorld(true);
  const geo=src.geometry.clone();geo.applyMatrix4(src.matrixWorld);if(J.pre)geo.rotateY(J.pre);geo.computeBoundingBox();const y0=geo.boundingBox.min.y,Hh=geo.boundingBox.max.y-y0;
@@ -119,16 +119,28 @@ function autoRig(root,J){let src=null;root.traverse(o=>{if(o.isMesh&&!src)src=o}
  const at={root:new THREE.Vector3(),pel:P('pel'),chest:P('chest'),head:P('head'),thL:P('hipL'),shinL:P('kneeL'),ftL:P('footL'),thR:P('hipR'),shinR:P('kneeR'),ftR:P('footR'),armL:P('shL'),armR:P('shR')};
  const B={},bones=names.map(n=>{const b=new THREE.Bone();b.name=n;B[n]=b;return b});
  for(const n of names){if(par[n]){B[par[n]].add(B[n]);B[n].position.copy(at[n]).sub(at[par[n]])}}
- const idx=[],wt=[],p=new THREE.Vector3(),pos=geo.attributes.position,I=n=>names.indexOf(n);
- for(let i=0;i<pos.count;i++){p.fromBufferAttribute(pos,i);const yn=(p.y-y0)/Hh,ax=Math.abs(p.x);const inf=[];
-  const axc=Math.abs(p.x-(J.cx||0));if(axc>J.arm-.03&&yn>(J.lo||.1)&&yn<(J.ah||.86)&&(J.az===undefined||p.z>J.az)){const w=sst(J.arm-.06,J.arm+.06,axc);inf.push([p.x<(J.cx||0)?'armL':'armR',w],['chest',1-w])}
-  else if(yn<(J.lg||.47)+.06&&ax<.5){const dL=segD(p,at.thL,at.shinL)+0*1,dL2=segD(p,at.shinL,at.ftL),dR=segD(p,at.thR,at.shinR),dR2=segD(p,at.shinR,at.ftR);
+ const idx=[],wt=[],bIdx=[],bWt=[],hard=new Uint8Array(geo.attributes.position.count),p=new THREE.Vector3(),pos=geo.attributes.position,I=n=>names.indexOf(n);
+ const put=(inf,A,W)=>{const top=inf.filter(a=>a[1]>1e-3).sort((a,b)=>b[1]-a[1]).slice(0,4);const sum=top.reduce((a,b)=>a+b[1],0)||1;for(let k=0;k<4;k++){A.push(top[k]?I(top[k][0]):0);W.push(top[k]?top[k][1]/sum:0)}};
+ for(let i=0;i<pos.count;i++){p.fromBufferAttribute(pos,i);const yn=(p.y-y0)/Hh,ax=Math.abs(p.x);let inf=null;const body=[];
+  const axc=Math.abs(p.x-(J.cx||0)),low=yn<(J.cb||.57)-.06;if((low?axc>(J.la!==undefined&&p.z>J.lz?J.la:J.arm-.01):axc>J.arm-.03)&&yn>(J.lo||.1)&&yn<(J.ah||.86)&&(J.az===undefined||p.z>J.az)){const w=low?1:sst(J.arm-.06,J.arm+.06,axc);inf=[[p.x<(J.cx||0)?'armL':'armR',w],['chest',1-w]];if(low)hard[i]=p.x<(J.cx||0)?1:2}
+  if(yn<(J.lg||.47)+.06&&ax<.5){const dL=segD(p,at.thL,at.shinL),dL2=segD(p,at.shinL,at.ftL),dR=segD(p,at.thR,at.shinR),dR2=segD(p,at.shinR,at.ftR);
    const L=Math.min(dL,dL2)<=Math.min(dR,dR2),s=L?'L':'R',kn=(L?J.kneeL:J.kneeR)[1];
    const wLeg=sst((J.lg||.47)+.05,(J.lg||.47)-.05,yn),wSh=sst(kn+.05,kn-.05,yn),wFt=sst(.09,.04,yn);
-   inf.push(['th'+s,wLeg*(1-wSh)],['shin'+s,wLeg*wSh*(1-wFt)],['ft'+s,wLeg*wSh*wFt],['pel',1-wLeg])}
-  else{const cb=J.cb||.57,hd=J.hd||.82,wc=sst(cb-.07,cb+.07,yn),wh=sst(hd-.04,hd+.04,yn);inf.push(['pel',1-wc],['chest',wc*(1-wh)],['head',wc*wh])}
-  const top=inf.filter(a=>a[1]>1e-3).sort((a,b)=>b[1]-a[1]).slice(0,4);const sum=top.reduce((a,b)=>a+b[1],0)||1;
-  for(let k=0;k<4;k++){idx.push(top[k]?I(top[k][0]):0);wt.push(top[k]?top[k][1]/sum:0)}}
+   body.push(['th'+s,wLeg*(1-wSh)],['shin'+s,wLeg*wSh*(1-wFt)],['ft'+s,wLeg*wSh*wFt],['pel',1-wLeg])}
+  else{const cb=J.cb||.57,hd=J.hd||.82,wc=sst(cb-.07,cb+.07,yn),wh=sst(hd-.04,hd+.04,yn);body.push(['pel',1-wc],['chest',wc*(1-wh)],['head',wc*wh])}
+  put(inf||body,idx,wt);put(body,bIdx,bWt)}
+ // Brazo con arma pegado al cuerpo: las caras que mezclan brazo y cuerpo se separan (se duplica el vértice) para que no se estiren al apuntar.
+ if(geo.index){const ix=geo.index.array,nv=pos.count,extra=[],remap=new Map(),nix=new Uint32Array(ix.length);
+  for(let f=0;f<ix.length;f+=3){const a=ix[f],b=ix[f+1],c=ix[f+2],h=[hard[a],hard[b],hard[c]],arms=h.filter(x=>x).length;
+   if(arms===0||arms===3){nix[f]=a;nix[f+1]=b;nix[f+2]=c;continue}
+   const side=arms>=2?(h[0]||h[1]||h[2]):0;
+   for(let k=0;k<3;k++){const v=ix[f+k];if(hard[v]===side||(side&&hard[v]===0&&false)){nix[f+k]=v;continue}
+    if(side===0&&hard[v]===0){nix[f+k]=v;continue}
+    const key=v*4+side;let nvx=remap.get(key);if(nvx===undefined){nvx=nv+extra.length;extra.push([v,side]);remap.set(key,nvx)}nix[f+k]=nvx}}
+  if(extra.length){for(const name in geo.attributes){const at0=geo.attributes[name],sz=at0.itemSize,arr=new Float32Array((nv+extra.length)*sz),g=(v,q)=>at0.getComponent?at0.getComponent(v,q):[at0.getX(v),at0.getY(v),at0.getZ(v),at0.getW(v)][q];
+    for(let v=0;v<nv;v++)for(let q=0;q<sz;q++)arr[v*sz+q]=g(v,q);extra.forEach(([v,side],j)=>{for(let q=0;q<sz;q++)arr[(nv+j)*sz+q]=g(v,q)});geo.setAttribute(name,new THREE.BufferAttribute(arr,sz,false))}
+   extra.forEach(([v,side])=>{if(side===0){for(let q=0;q<4;q++){idx.push(bIdx[v*4+q]);wt.push(bWt[v*4+q])}}else{idx.push(I(side===1?'armL':'armR'),0,0,0);wt.push(1,0,0,0)}});
+   geo.setIndex(new THREE.BufferAttribute(nix,1))}}
  geo.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(idx,4));geo.setAttribute('skinWeight',new THREE.Float32BufferAttribute(wt,4));
  const sk=new THREE.SkinnedMesh(geo,src.material);sk.add(B.root);sk.bind(new THREE.Skeleton(bones));sk.frustumCulled=false;
  src.parent.remove(src);root.add(sk);
