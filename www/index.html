@@ -45,6 +45,7 @@ h2{margin:0 0 10px;font-size:26px}
 .dbg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}td{padding:3px 4px;border-bottom:1px solid #2b376066}td:last-child{text-align:right}
 .banner{position:fixed;left:0;right:0;top:30%;text-align:center;font:700 clamp(26px,7vw,42px) 'Chakra Petch',system-ui,sans-serif;color:#ffd84a;text-shadow:0 3px 0 #000,0 0 20px #f80;pointer-events:none;opacity:0;transition:opacity .3s}
+.fhead{font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin:10px 2px 2px;padding-bottom:3px;border-bottom:2px solid;grid-column:1/-1}
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="hud" id="hud">
@@ -156,14 +157,14 @@ const AU=(()=>{let A=null,mG,sG,last={},mus={on:false,next:0,step:0,root:45,seed
 // ---------- DATOS ----------
 const HEROES=[
  {id:'soldado',n:'Soldado de Asalto',f:'R',w:'rifle',hp:100,spd:112,sk:'+10 % daño de proyectiles'},
- {id:'caballero',n:'Caballero Mecánico',f:'V',w:'plasma',hp:120,spd:102,sk:'+2 de blindaje'},
  {id:'antorcha',n:'Antorcha',f:'R',w:'llamas',hp:115,spd:104,sk:'+15 % alcance de las llamas'},
  {id:'boom',n:'Boom',f:'R',w:'lanzag',hp:110,spd:106,sk:'+20 % área de las explosiones'},
+ {id:'caballero',n:'Caballero Mecánico',f:'V',w:'plasma',hp:120,spd:102,sk:'+2 de blindaje'},
  {id:'tesla',n:'Tesla',f:'V',w:'rayo',hp:95,spd:114,sk:'+2 saltos del rayo'},
- {id:'mente',n:'Mente',f:'A',w:'tele',hp:95,spd:112,sk:'Empuja más lejos y aturde 0,5 s'},
  {id:'prisma',n:'Prisma',f:'V',w:'laser',hp:100,spd:112,sk:'Láser un 20 % más largo'},
- {id:'veneno',n:'Veneno',f:'A',w:'acido',hp:115,spd:100,sk:'Charcos de ácido un 25 % más grandes'},
- {id:'quitina',n:'Guerrero Quitina',f:'A',w:'latigo',hp:90,spd:122,sk:'Garras un 25 % más largas; cada golpe cura 1 de vida (máx. 3)'}];
+ {id:'mente',n:'Mente',f:'A',w:'tele',hp:95,spd:112,sk:'Empuja más lejos y aturde 0,5 s'},
+ {id:'quitina',n:'Guerrero Quitina',f:'A',w:'latigo',hp:90,spd:122,sk:'Garras un 25 % más largas; cada golpe cura 1 de vida (máx. 3)'},
+ {id:'veneno',n:'Veneno',f:'A',w:'acido',hp:115,spd:100,sk:'Charcos de ácido un 25 % más grandes'}];
 const WD={
  rifle:{n:'Metralleta de plasma',f:'R',ev:'cargador',en:'Tormenta de plasma',d:'Ráfaga rápida al enemigo más cercano',ed:'Ráfaga continua que atraviesa'},
  plasma:{n:'Cañón de plasma',f:'V',ev:'blindaje',en:'Cañón de fusión',d:'Bolas de plasma que explotan',ed:'Lluvia de plasma de fusión'},
@@ -639,8 +640,9 @@ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.datase
  else if(k==='min'){G.t+=60}else if(k==='god'){god=!god;b.textContent='Invencible: '+(god?'sí':'no')}
  else if(k==='spd'){speedX=speedX===1?2:1;b.textContent='Velocidad x'+speedX}else if(k==='comp'){apply({k:'c',id:COMP_OF[hero.f]})}else if(k==='boss'){G.t=Math.max(G.t,599);paused=false;show(null)}pstats()});
 let selH=0;
-$('heroes').innerHTML=HEROES.map((h,i)=>`<button class="card${i?'':' sel'}" data-i="${i}"><canvas class="hc" width="104" height="104"></canvas><div><b>${h.n}</b><span>Arma: ${WD[h.w].n}</span><span><em>${h.sk}</em></span></div></button>`).join('');
-[...$('heroes').children].forEach((b,i)=>b.onclick=()=>{selH=i;[...$('heroes').children].forEach((c,j)=>c.classList.toggle('sel',j===i))});
+const FN={R:'La Resistencia · humanos',V:'Voltempire · robots',A:'Azorks · aliens'},FCOL={R:'#4a8bff',V:'#ff8a1e',A:'#b45cff'};
+$('heroes').innerHTML=HEROES.map((h,i)=>(i===0||HEROES[i-1].f!==h.f?`<div class="fhead" style="color:${FCOL[h.f]};border-color:${FCOL[h.f]}">${FN[h.f]}</div>`:'')+`<button class="card${i?'':' sel'}" data-i="${i}" style="border-left:4px solid ${FCOL[h.f]}"><canvas class="hc" width="104" height="104"></canvas><div><b>${h.n}</b><span>Arma: ${WD[h.w].n}</span><span><em>${h.sk}</em></span></div></button>`).join('');
+[...$('heroes').querySelectorAll('.card')].forEach((b,i)=>b.onclick=()=>{selH=i;[...$('heroes').querySelectorAll('.card')].forEach((c,j)=>c.classList.toggle('sel',j===i))});
 let selM=0;
 $('maps').innerHTML=MAPS.map((m,i)=>`<button class="mapc${i?'':' sel'}" style="background-image:url(a/${m.id}_card.webp)"><b>${m.n}<span>${m.f}</span></b></button>`).join('');
 [...$('maps').children].forEach((b,i)=>b.onclick=()=>{selM=i;preload(MAPS[i]);[...$('maps').children].forEach((c,j)=>c.classList.toggle('sel',j===i))});
