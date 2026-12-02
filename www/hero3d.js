@@ -154,10 +154,10 @@ HE.prisma=PRI;
 // ---- auto-rig por código para modelos sin esqueleto ----
 const sst=(a,b,x)=>{let t=(x-a)/(b-a);t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 function segD(p,a,b){const ab=b.clone().sub(a),t=Math.max(0,Math.min(1,p.clone().sub(a).dot(ab)/ab.lengthSq()));return p.distanceTo(a.clone().addScaledVector(ab,t))}
-const RIGS={antorcha:{pel:[.01,.38,0],chest:[.01,.56,0],head:[.01,.77,0],hipL:[-.09,.37,.01],kneeL:[-.1,.2,.02],footL:[-.09,.03,.03],hipR:[.11,.37,.01],kneeR:[.11,.2,.02],footR:[.13,.03,.03],shL:[-.15,.67,0],shR:[.17,.67,0],arm:.15,cx:.01,lo:.3,lg:.36,cb:.54,hd:.73,ah:.72},quitina:{pel:[0,.34,0],chest:[0,.48,0],head:[0,.7,0],hipL:[-.12,.32,0],kneeL:[-.12,.17,0],footL:[-.15,.03,.02],hipR:[.12,.32,0],kneeR:[.12,.17,0],footR:[.15,.03,.02],shL:[-.2,.57,0],shR:[.2,.57,0],arm:.16,lo:.12,lg:.32,cb:.47,hd:.64,ah:.62},boom:{pel:[-.01,.33,0],chest:[-.01,.5,0],head:[-.01,.72,0],hipL:[-.12,.31,.01],kneeL:[-.12,.16,.02],footL:[-.12,.03,.03],hipR:[.1,.31,.01],kneeR:[.1,.16,.02],footR:[.1,.03,.03],shL:[-.22,.6,0],shR:[.2,.6,0],arm:.2,cx:-.01,lo:.12,lg:.3,cb:.5,hd:.68,ah:.64,la:.17,lz:-.03,aimArm:'armR'},
+const RIGS={antorcha:{pel:[0,.36,0],chest:[0,.52,0],head:[0,.74,0],hipL:[-.11,.32,0],kneeL:[-.12,.16,0],footL:[-.12,.03,.02],hipR:[.11,.32,0],kneeR:[.12,.16,0],footR:[.12,.03,.02],shL:[-.24,.6,0],shR:[.24,.6,0],arm:.23,lo:.12,lg:.31,cb:.52,hd:.7,ah:.7,la:.19,lz:-1,aimArm:'both'},quitina:{pel:[0,.34,0],chest:[0,.48,0],head:[0,.7,0],hipL:[-.12,.32,0],kneeL:[-.12,.17,0],footL:[-.15,.03,.02],hipR:[.12,.32,0],kneeR:[.12,.17,0],footR:[.15,.03,.02],shL:[-.2,.57,0],shR:[.2,.57,0],arm:.16,lo:.12,lg:.32,cb:.47,hd:.64,ah:.62},boom:{pel:[0,.35,0],chest:[0,.55,0],head:[0,.74,0],hipL:[-.1,.31,0],kneeL:[-.1,.15,0],footL:[-.1,.03,.02],hipR:[.1,.31,0],kneeR:[.1,.15,0],footR:[.1,.03,.02],shL:[-.25,.62,0],shR:[.25,.62,0],arm:.22,lo:.06,lg:.31,cb:.55,hd:.72,ah:.7,la:.2,lz:-1,aa:-.85,aimArm:'armL'},
  tesla:{pel:[0,.35,0],chest:[0,.5,0],head:[0,.72,0],hipL:[-.14,.33,0],kneeL:[-.14,.17,.01],footL:[-.15,.03,.01],hipR:[.13,.33,0],kneeR:[.13,.17,.01],footR:[.15,.03,.01],shL:[-.21,.57,0],shR:[.21,.57,0],arm:.2,lo:.12,lg:.33,cb:.5,hd:.66,ah:.63},
  caballero:{pel:[0,.33,0],chest:[0,.5,0],head:[0,.75,0],hipL:[-.1,.31,.01],kneeL:[-.1,.16,.02],footL:[-.1,.03,.03],hipR:[.11,.31,.01],kneeR:[.11,.16,.02],footR:[.11,.03,.03],shL:[-.22,.66,0],shR:[.23,.66,0],arm:.175,lo:.3,lg:.3,cb:.5,hd:.72,ah:.7},
- soldado:{pel:[0,.4,0],chest:[0,.57,0],head:[0,.78,0],hipL:[-.11,.39,.01],kneeL:[-.11,.21,.02],footL:[-.12,.03,.03],hipR:[.11,.39,.01],kneeR:[.11,.21,.02],footR:[.12,.03,.03],shL:[-.17,.68,0],shR:[.17,.68,0],arm:.145,lo:.13,lg:.38,cb:.55,hd:.74,ah:.72,la:.165,lz:-1,aimArm:'armL'},
+ soldado:{pel:[0,.36,0],chest:[0,.55,0],head:[0,.74,0],hipL:[-.11,.33,0],kneeL:[-.11,.17,0],footL:[-.11,.03,.02],hipR:[.11,.33,0],kneeR:[.11,.17,0],footR:[.11,.03,.02],shL:[-.22,.63,0],shR:[.22,.63,0],arm:.22,lo:.12,lg:.33,cb:.55,hd:.72,ah:.72,la:.155,lz:-1,ly:.31,aa:-.4,aimArm:'armL'},
  mente:{pel:[.02,.3,0],chest:[.02,.47,0],head:[.02,.66,0],hipL:[-.12,.28,0],kneeL:[-.14,.14,-.01],footL:[-.14,.03,.03],hipR:[.15,.28,0],kneeR:[.17,.14,-.01],footR:[.17,.03,.03],shL:[-.22,.55,0],shR:[.21,.55,0],arm:.215,lo:.1,lg:.28,cb:.47,hd:.62,ah:.6}};
 function autoRig(root,J){let src=null;root.traverse(o=>{if(o.isMesh&&!src)src=o});root.updateMatrixWorld(true);
  const geo=src.geometry.clone();geo.applyMatrix4(src.matrixWorld);if(J.pre)geo.rotateY(J.pre);geo.computeBoundingBox();const y0=geo.boundingBox.min.y,Hh=geo.boundingBox.max.y-y0;
@@ -169,7 +169,7 @@ function autoRig(root,J){let src=null;root.traverse(o=>{if(o.isMesh&&!src)src=o}
  const idx=[],wt=[],bIdx=[],bWt=[],hard=new Uint8Array(geo.attributes.position.count),p=new THREE.Vector3(),pos=geo.attributes.position,I=n=>names.indexOf(n);
  const put=(inf,A,W)=>{const top=inf.filter(a=>a[1]>1e-3).sort((a,b)=>b[1]-a[1]).slice(0,4);const sum=top.reduce((a,b)=>a+b[1],0)||1;for(let k=0;k<4;k++){A.push(top[k]?I(top[k][0]):0);W.push(top[k]?top[k][1]/sum:0)}};
  for(let i=0;i<pos.count;i++){p.fromBufferAttribute(pos,i);const yn=(p.y-y0)/Hh,ax=Math.abs(p.x);let inf=null;const body=[];
-  const axc=Math.abs(p.x-(J.cx||0)),low=yn<(J.cb||.57)-.06;if((low?axc>(J.la!==undefined&&p.z>J.lz?J.la:J.arm-.01):axc>J.arm-.03)&&yn>(J.lo||.1)&&yn<(J.ah||.86)&&(J.az===undefined||p.z>J.az)){const w=low?1:sst(J.arm-.06,J.arm+.06,axc);inf=[[p.x<(J.cx||0)?'armL':'armR',w],['chest',1-w]];if(low)hard[i]=p.x<(J.cx||0)?1:2}
+  const axc=Math.abs(p.x-(J.cx||0)),low=yn<(J.cb||.57)-.06;if((low?axc>(J.la!==undefined&&p.z>J.lz&&yn<(J.ly||1)?J.la:J.arm-.01):axc>J.arm-.03)&&yn>(J.lo||.1)&&yn<(J.ah||.86)&&(J.az===undefined||p.z>J.az)){const w=low?1:sst(J.arm-.06,J.arm+.06,axc);inf=[[p.x<(J.cx||0)?'armL':'armR',w],['chest',1-w]];if(low)hard[i]=p.x<(J.cx||0)?1:2}
   if(yn<(J.lg||.47)+.06&&ax<.5){const dL=segD(p,at.thL,at.shinL),dL2=segD(p,at.shinL,at.ftL),dR=segD(p,at.thR,at.shinR),dR2=segD(p,at.shinR,at.ftR);
    const L=Math.min(dL,dL2)<=Math.min(dR,dR2),s=L?'L':'R',kn=(L?J.kneeL:J.kneeR)[1];
    const wLeg=sst((J.lg||.47)+.05,(J.lg||.47)-.05,yn),wSh=sst(kn+.05,kn-.05,yn),wFt=sst(.09,.04,yn);
@@ -192,7 +192,7 @@ function autoRig(root,J){let src=null;root.traverse(o=>{if(o.isMesh&&!src)src=o}
  const sk=new THREE.SkinnedMesh(geo,src.material);sk.add(B.root);sk.bind(new THREE.Skeleton(bones));sk.frustumCulled=false;
  src.parent.remove(src);root.add(sk);
  const ang=(a,b)=>{const v=at[b].clone().sub(at[a]);return Math.atan2(v.z,-v.y)};
- return {B,rest:{thL:ang('thL','shinL'),shL:ang('shinL','ftL'),thR:ang('thR','shinR'),shR:ang('shinR','ftR')}}}
+ return {aa:J.aa,B,rest:{thL:ang('thL','shinL'),shL:ang('shinL','ftL'),thR:ang('thR','shinR'),shR:ang('shinR','ftR')}}}
 function poseRig(rg,moving,p,t,k,aimOn,aimArm){const B=rg.B,r=rg.rest,A=moving?.6:0;
  const leg=(s,ph)=>{const a=A*Math.sin(ph),bend=moving?Math.max(0,Math.sin(ph+1.4))*.95+.08:.06,abs=a-bend;
   const rt=r['th'+s],rs=r['sh'+s];B['th'+s].rotation.x=-(a-rt);B['shin'+s].rotation.x=-((abs-rs)-(a-rt));B['ft'+s].rotation.x=0};
@@ -202,7 +202,8 @@ function poseRig(rg,moving,p,t,k,aimOn,aimArm){const B=rg.B,r=rg.rest,A=moving?.
  B.pel.rotation.y=moving?Math.sin(p)*.12:0;B.chest.rotation.y=moving?-Math.sin(p)*.18:0;B.chest.rotation.x=moving?.08:Math.sin(t*2.4)*.02;
  const sw=moving?Math.sin(p)*.45:Math.sin(t*2)*.05;
  B.armL.rotation.x=k?-1.4*k:-sw;B.armR.rotation.x=k?-1.4*k:sw;B.armL.rotation.z=k?-.5*k:0;B.armR.rotation.z=k?.5*k:0;
- if(aimArm&&(aimOn||k)){const A2=B[aimArm],o=aimArm==='armL'?B.armR:B.armL;A2.rotation.x=-1.05+(k?.4*k:0);A2.rotation.z=(aimArm==='armL'?-1:1)*.18;o.rotation.x=moving?-sw*.6:0;o.rotation.z=0;B.chest.rotation.x-=k?.12*k:0}}
+ if(aimArm==='both'&&(aimOn||k)){for(const [n,sg] of [['armL',-1],['armR',1]]){B[n].rotation.x=-1.0+(k?.3*k:0);B[n].rotation.z=sg*.12}B.chest.rotation.x-=k?.1*k:0}
+ else if(aimArm&&(aimOn||k)){const A2=B[aimArm],o=aimArm==='armL'?B.armR:B.armL;A2.rotation.x=(rg.aa||-1.05)+(k?.25*k:0);A2.rotation.z=(aimArm==='armL'?-1:1)*.18;o.rotation.x=moving?-sw*.6:0;o.rotation.z=0;B.chest.rotation.x-=k?.12*k:0}}
 // modelos GLB (Meshy): sustituyen al modelo hecho con código cuando cargan
 const GLBS={quitina:'a/quitina.glb',antorcha:'a/antorcha.glb',boom:'',tesla:'',mente:'',caballero:'',soldado:''};
 const ANT=base();HE.antorcha=ANT;HE.boom=base();HE.tesla=base();HE.mente=base();

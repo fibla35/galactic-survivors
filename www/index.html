@@ -836,8 +836,8 @@ function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#070b16';ctx.fi
   if(w.id==='sierras'&&w.n){for(let i=0;i<w.n;i++){const p=sawP(w,i,w.n);shp(p.x,p.y+8,10*S.area);drawSaw(p.x,p.y-6,15*S.area,w.ev,G.t,i)}}
   if(w.id==='drones'){const n=2+(w.l>=3)+(w.l>=5);for(let i=0;i<n;i++){const p=droneP(w,i,n),e=nearest(p.x,p.y,300);drawDrone(p.x,p.y-14,G.t,i,e?Math.atan2(e.y-p.y,e.x-p.x):0)}}}
  // jugador
- {let aim=Math.atan2(P.fy,P.fx);let aimOn=false;if(hero.id==='soldado'||hero.id==='boom'){const e=nearest(P.x,P.y,hero.id==='boom'?300:440);if(e){aim=Math.atan2(e.y-(P.y-14),e.x-P.x);aimOn=true}}
- ctx.globalAlpha=P.inv>0&&(G.t*20|0)%2?.5:1;const H3=window.Hero3D;if(H3){const mv=Math.atan2(P.fy,P.fx),a3=(hero.id==='soldado'||hero.id==='boom')?aim:mv,cv3=H3.render(hero.id,a3,mv,P.mv,P.ph,P.flash,P.atk,G.t,aimOn),sz=H3.px/H3.unit*44;
+ {let aim=Math.atan2(P.fy,P.fx);let aimOn=false;if(hero.id==='soldado'||hero.id==='boom'||hero.id==='antorcha'){const e=nearest(P.x,P.y,hero.id==='boom'?300:hero.id==='antorcha'?220:440);if(e){aim=Math.atan2(e.y-(P.y-14),e.x-P.x);aimOn=true}}
+ ctx.globalAlpha=P.inv>0&&(G.t*20|0)%2?.5:1;const H3=window.Hero3D;if(H3){const mv=Math.atan2(P.fy,P.fx),a3=(hero.id==='soldado'||hero.id==='boom'||hero.id==='antorcha')?aim:mv,cv3=H3.render(hero.id,a3,mv,P.mv,P.ph,P.flash,P.atk,G.t,aimOn),sz=H3.px/H3.unit*44;
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x,P.y+12,14,5,0,0,TAU);ctx.fill();
   ctx.drawImage(cv3,P.x-H3.footX/H3.px*sz,P.y+12-H3.footY/H3.px*sz,sz,sz);if(P.sh>0)spr('gx_u8',P.x,P.y-14,64,0,.55+.2*Math.sin(G.t*8));if(P.sp>0&&P.mv&&Math.random()<.5)parts.push({x:P.x+rnd(-8,8),y:P.y+8,vx:-P.fx*40,vy:-P.fy*40,t:.3,col:'#7fe7ff',s:4});if(P.rg>0){ctx.strokeStyle='rgba(255,70,70,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(P.x,P.y+10,22,8,0,0,TAU);ctx.stroke()}}else drawHero(ctx,hero.id,P.x,P.y+12,G.t,P.mv,P.ph,aim,P.flash,P.atk,P.face);ctx.globalAlpha=1}
  ctx.fillStyle='#000';ctx.fillRect(P.x-18,P.y+18,36,5);ctx.fillStyle=P.hp/S.maxhp>.3?'#5bff8a':'#ff4d6a';ctx.fillRect(P.x-18,P.y+18,36*P.hp/S.maxhp,5);
