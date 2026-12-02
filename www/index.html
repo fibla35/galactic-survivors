@@ -61,7 +61,9 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}td{padding
  <div style="position:relative;text-align:center"><div style="color:#7fe7ff;font-weight:700;letter-spacing:.2em;font-size:12px">PROTOTIPO</div>
  <div style="color:#fff;font-weight:700;font-size:38px;line-height:1;margin:6px 0 22px;text-shadow:0 3px 10px #000">GALACTIC<br>SURVIVORS</div>
  <div style="height:12px;border-radius:6px;background:#1a2340;overflow:hidden;border:2px solid #2c3a66"><div id="bootBar" style="height:100%;width:0;background:linear-gradient(90deg,#38c8ff,#7fe7ff);transition:width .2s"></div></div>
- <div id="bootTxt" style="color:#c8d4f0;font-size:13px;margin-top:10px">Cargando…</div></div></div>
+ <div id="bootTxt" style="color:#c8d4f0;font-size:13px;margin-top:10px">Cargando…</div>
+ <div class="nkg">nekgen</div></div></div>
+<style>.nkg{margin-top:26px;color:#fff;font-family:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;font-weight:200;font-size:24px;letter-spacing:.55em;padding-left:.55em;text-transform:lowercase;text-shadow:0 0 12px rgba(127,231,255,.55),0 0 2px #fff;opacity:0;animation:nkgIn 1.4s ease-out .3s forwards}.nkg::after{content:"";display:block;width:46px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:.8}@keyframes nkgIn{from{opacity:0;letter-spacing:.9em;filter:blur(4px)}to{opacity:1;letter-spacing:.55em;filter:blur(0)}}</style>
 <div class="ov" id="menu"><div class="box">
  <div class="sm">PROTOTIPO</div>
  <h1>GALACTIC<br>SURVIVORS</h1>
@@ -921,7 +923,7 @@ window.__gs={get G(){return G},get P(){return P},get E(){return enemies},get pic
  const tick=(m)=>{done++;bar.style.width=Math.min(100,done/total*100)+'%';if(m)txt.textContent=m};
  imgs.forEach(s=>{const i=new Image();i.onload=i.onerror=()=>tick('Cargando mapas…');i.src=s});
  let gl=0;glbs.forEach(s=>{const e=document.createElement('script');e.src=s;e.onload=e.onerror=()=>{tick('Cargando héroes 3D…');if(++gl===glbs.length){const m=document.createElement('script');m.type='module';m.src='hero3d.js';document.body.appendChild(m);tick('Preparando modelos…')}};document.body.appendChild(e)});
- let fin=false;const finish=()=>{if(fin)return;fin=true;bar.style.width='100%';txt.textContent='¡Listo!';setTimeout(()=>{const b=document.getElementById('boot');b.style.opacity=0;setTimeout(()=>b.remove(),420)},Math.max(150,600-(performance.now()-t0)))};
+ let fin=false;const finish=()=>{if(fin)return;fin=true;bar.style.width='100%';txt.textContent='¡Listo!';setTimeout(()=>{const b=document.getElementById('boot');b.style.opacity=0;setTimeout(()=>b.remove(),420)},Math.max(400,2800-(performance.now()-t0)))};
  addEventListener('hero3d',()=>{if(done<total-1)tick()});addEventListener('hero3dReady',finish);setTimeout(finish,25000)})();
 </script><script>document.addEventListener('DOMContentLoaded',()=>{const C=window.Capacitor;if(!C||!C.Plugins||!C.Plugins.App)return;const A=C.Plugins.App;
 A.addListener('backButton',()=>{const vis=id=>{const e=document.getElementById(id);return e&&getComputedStyle(e).display!=='none'};
