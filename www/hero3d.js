@@ -158,7 +158,7 @@ const RIGS={veneno:{pel:[0,.34,0],chest:[0,.55,0],head:[0,.76,0],hipL:[-.11,.3,0
  tesla:{pel:[0,.36,0],chest:[0,.54,0],head:[0,.72,0],hipL:[-.1,.33,0],kneeL:[-.1,.17,0],footL:[-.1,.03,.02],hipR:[.1,.33,0],kneeR:[.1,.17,0],footR:[.1,.03,.02],shL:[-.25,.62,0],shR:[.25,.62,0],arm:.22,lo:.07,lg:.33,cb:.54,hd:.68,ah:.68,la:.19,lz:-1,aa:-.95,aimArm:'armL'},
  caballero:{pel:[0,.36,0],chest:[0,.55,0],head:[0,.74,0],hipL:[-.1,.33,0],kneeL:[-.1,.17,0],footL:[-.1,.03,.02],hipR:[.1,.33,0],kneeR:[.1,.17,0],footR:[.1,.03,.02],shL:[-.25,.62,0],shR:[.25,.62,0],arm:.22,lo:.14,lg:.33,cb:.55,hd:.72,ah:.7,la:.19,lz:-1,aa:-.95,aimArm:'armL'},
  soldado:{pel:[0,.36,0],chest:[0,.55,0],head:[0,.74,0],hipL:[-.11,.33,0],kneeL:[-.11,.17,0],footL:[-.11,.03,.02],hipR:[.11,.33,0],kneeR:[.11,.17,0],footR:[.11,.03,.02],shL:[-.22,.63,0],shR:[.22,.63,0],arm:.22,lo:.12,lg:.33,cb:.55,hd:.72,ah:.72,la:.155,lz:-1,ly:.31,aa:-.4,aimArm:'armL'},
- mente:{pel:[0,.33,0],chest:[0,.5,0],head:[0,.66,0],hipL:[-.08,.3,0],kneeL:[-.08,.15,0],footL:[-.08,.03,.02],hipR:[.09,.3,0],kneeR:[.09,.15,0],footR:[.09,.03,.02],shL:[-.22,.58,0],shR:[.22,.58,0],arm:.2,lo:.04,lg:.3,cb:.52,hd:.63,ah:.62,la:.16,lz:-1}};
+ mente:{pel:[0,.33,0],chest:[0,.5,0],head:[0,.66,0],hipL:[-.08,.3,0],kneeL:[-.08,.15,0],footL:[-.08,.03,.02],hipR:[.09,.3,0],kneeR:[.09,.15,0],footR:[.09,.03,.02],shL:[-.22,.58,0],shR:[.22,.58,0],arm:.2,lo:.04,lg:.3,cb:.52,hd:.63,ah:.62,la:.16,lz:-1,aa:-1.0,aimArm:'armL'}};
 function autoRig(root,J){let src=null;root.traverse(o=>{if(o.isMesh&&!src)src=o});root.updateMatrixWorld(true);
  const geo=src.geometry.clone();geo.applyMatrix4(src.matrixWorld);if(J.pre)geo.rotateY(J.pre);geo.computeBoundingBox();const y0=geo.boundingBox.min.y,Hh=geo.boundingBox.max.y-y0;
  const P=k=>new THREE.Vector3(J[k][0],y0+J[k][1]*Hh,J[k][2]);
@@ -190,9 +190,10 @@ function autoRig(root,J){let src=null;root.traverse(o=>{if(o.isMesh&&!src)src=o}
    geo.setIndex(new THREE.BufferAttribute(nix,1))}}
  geo.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(idx,4));geo.setAttribute('skinWeight',new THREE.Float32BufferAttribute(wt,4));
  const sk=new THREE.SkinnedMesh(geo,src.material);sk.add(B.root);sk.bind(new THREE.Skeleton(bones));sk.frustumCulled=false;
+ const mzA=J.aimArm==='both'?['armL','armR']:J.aimArm?[J.aimArm]:[],tips=mzA.map(n=>{const sh=at[n],sd=n==='armL'?1:2;let bi=-1,bd=-1;for(let i=0;i<pos.count;i++){if(hard[i]!==sd)continue;p.fromBufferAttribute(pos,i);const d=p.distanceTo(sh);if(d>bd){bd=d;bi=i}}return bi}).filter(i=>i>=0);
  src.parent.remove(src);root.add(sk);
  const ang=(a,b)=>{const v=at[b].clone().sub(at[a]);return Math.atan2(v.z,-v.y)};
- return {aa:J.aa,B,rest:{thL:ang('thL','shinL'),shL:ang('shinL','ftL'),thR:ang('thR','shinR'),shR:ang('shinR','ftR')}}}
+ return {aa:J.aa,tips,sk,B,rest:{thL:ang('thL','shinL'),shL:ang('shinL','ftL'),thR:ang('thR','shinR'),shR:ang('shinR','ftR')}}}
 function poseRig(rg,moving,p,t,k,aimOn,aimArm){const B=rg.B,r=rg.rest,A=moving?.6:0;
  const leg=(s,ph)=>{const a=A*Math.sin(ph),bend=moving?Math.max(0,Math.sin(ph+1.4))*.95+.08:.06,abs=a-bend;
   const rt=r['th'+s],rs=r['sh'+s];B['th'+s].rotation.x=-(a-rt);B['shin'+s].rotation.x=-((abs-rs)-(a-rt));B['ft'+s].rotation.x=0};
@@ -279,5 +280,7 @@ window.Hero3D={canvas:R.domElement,px:PX,setRes(p){if(p===this.px)return;R.setSi
    else if(H.rig){poseRig(H.rig,moving,p,t,k,aimOn,RIGS[id]&&RIGS[id].aimArm)}
    else{H.inner.position.y=moving?Math.abs(Math.sin(p))*.09:Math.sin(t*2.5)*.012;H.inner.rotation.z=moving?Math.sin(p)*.07:0;H.inner.rotation.x=moving?.1:0}
    if(!H.rig){H.inner.rotation.y=k?(1-k)*Math.PI*2:0;const sq=k?1+.12*Math.sin(k*Math.PI):1;H.inner.scale.set(sq,1/sq,sq)}}
-  R.render(scene,cam);return R.domElement}};
+  R.render(scene,cam);
+  this.mz=null;if(H.rig&&H.rig.tips&&H.rig.tips.length&&(aimOn||k)){const sk=H.rig.sk,ps=sk.geometry.attributes.position,v=new THREE.Vector3();this.mz=H.rig.tips.map(i=>{v.fromBufferAttribute(ps,i);sk.applyBoneTransform(i,v);sk.localToWorld(v);v.project(cam);return{x:(v.x+1)/2*this.px,y:(1-v.y)/2*this.px}})}
+  return R.domElement}};
 window.dispatchEvent(new Event('hero3d'));
