@@ -246,7 +246,7 @@ function quadRig(root,Q){let src=null;root.traverse(o=>{if(o.isMesh&&!src)src=o}
  const sk=new THREE.SkinnedMesh(geo,src.material);sk.add(rootB);sk.bind(new THREE.Skeleton(bones));sk.frustumCulled=false;if(src.userData.ms)sk.userData.ms=src.userData.ms;src.parent.remove(src);root.add(sk);return {legs,body,h:Hh}}
 // jefes 3D (sin esqueleto): balanceo, pasos, inclinación y destello
 const BO={},BROT={boss_luna_0:Math.PI};
-const PBRB={boss_comp_perro:1};
+const PBRB={boss_comp_perro:1,boss_nave_1:1};
 function useBoss(key,g){const m=g.scene;if(!PBRB[key])toonify(m);if(!PBRB[key])m.traverse(o=>{if(o.isMesh&&o.material){const ms=(Array.isArray(o.material)?o.material:[o.material]).map(q=>{q=q.clone();if('metalness' in q){q.metalness=Math.min(q.metalness,.15);q.roughness=Math.max(q.roughness,.6)}return q});o.material=Array.isArray(o.material)?ms:ms[0];o.userData.ms=ms}});
  const qr=QUAD[key]?quadRig(m,QUAD[key]):null;outline(m,.011);const fix=new THREE.Group();fix.rotation.y=BROT[key]||0;fix.add(m);fix.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(fix),sz=bx.getSize(new THREE.Vector3()),k=1.9/Math.max(sz.x,sz.y,sz.z);fix.scale.setScalar(k);fix.position.set(-(bx.min.x+sz.x/2)*k,-bx.min.y*k,-(bx.min.z+sz.z/2)*k);
  const root=new THREE.Group(),inner=new THREE.Group();inner.add(fix);root.add(inner);root.visible=false;scene.add(root);
