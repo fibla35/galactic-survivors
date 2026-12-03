@@ -1,0 +1,56 @@
+<html><head><style>@font-face{font-family:P;src:url(file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf)}body{margin:0;background:none}</style></head><body>
+<svg id="s" width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="sp" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1d2f6b"/><stop offset=".55" stop-color="#0b1236"/><stop offset="1" stop-color="#04061a"/></radialGradient>
+ <radialGradient id="neb" cx="70%" cy="25%" r="45%"><stop offset="0" stop-color="#b45cff" stop-opacity=".55"/><stop offset="1" stop-color="#b45cff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="neb2" cx="20%" cy="70%" r="45%"><stop offset="0" stop-color="#2fb8ff" stop-opacity=".4"/><stop offset="1" stop-color="#2fb8ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc83a"/><stop offset="1" stop-color="#b8740a"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f1ff"/><stop offset=".5" stop-color="#8fa3c8"/><stop offset="1" stop-color="#3b4766"/></linearGradient>
+ <radialGradient id="planet" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#9ff3ff"/><stop offset=".35" stop-color="#2fb8ff"/><stop offset=".75" stop-color="#1446a8"/><stop offset="1" stop-color="#0a1c55"/></radialGradient>
+ <radialGradient id="plague" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d8ff5a"/><stop offset="1" stop-color="#7bd12a"/></radialGradient>
+ <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a1e"/><stop offset=".5" stop-color="#ffe07a"/><stop offset="1" stop-color="#ff8a1e"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="sh"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".7"/></filter>
+ <clipPath id="pc"><circle cx="512" cy="400" r="150"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#sp)"/><rect width="1024" height="1024" fill="url(#neb)"/><rect width="1024" height="1024" fill="url(#neb2)"/>
+<g id="stars" fill="#fff"></g>
+<!-- escudo -->
+<g filter="url(#sh)">
+ <path d="M512 92 L800 190 L780 470 Q760 640 512 760 Q264 640 244 470 L224 190 Z" fill="url(#gold)" stroke="#2a1a05" stroke-width="14" stroke-linejoin="round"/>
+ <path d="M512 130 L764 216 L746 464 Q728 612 512 718 Q296 612 278 464 L260 216 Z" fill="#0b1236" stroke="#2a1a05" stroke-width="6"/>
+ <!-- tres franjas de facción -->
+ <path d="M512 130 L260 216 L266 300 L512 222 Z" fill="#4a8bff"/>
+ <path d="M512 130 L764 216 L758 300 L512 222 Z" fill="#ff8a1e"/>
+ <path d="M330 640 Q400 690 512 718 Q624 690 694 640 L512 600 Z" fill="#b45cff" opacity=".9"/>
+</g>
+<!-- planeta con anillo -->
+<defs><clipPath id="front"><rect x="0" y="410" width="1024" height="400" transform="rotate(-18 512 410)"/></clipPath></defs>
+<g filter="url(#sh)">
+ <ellipse cx="512" cy="410" rx="250" ry="60" fill="none" stroke="#b8740a" stroke-width="26" transform="rotate(-18 512 410)"/>
+ <ellipse cx="512" cy="410" rx="250" ry="60" fill="none" stroke="url(#ring)" stroke-width="16" transform="rotate(-18 512 410)"/>
+ <circle cx="512" cy="400" r="150" fill="url(#planet)" stroke="#06103a" stroke-width="10"/>
+ <g clip-path="url(#pc)">
+  <ellipse cx="470" cy="360" rx="70" ry="22" fill="#7fe7ff" opacity=".45" transform="rotate(-18 470 360)"/>
+  <ellipse cx="560" cy="440" rx="90" ry="20" fill="#0d2f8a" opacity=".55" transform="rotate(-18 560 440)"/>
+  <circle cx="610" cy="490" r="78" fill="url(#plague)" opacity=".92"/><circle cx="560" cy="530" r="36" fill="#9be63a"/><circle cx="650" cy="420" r="24" fill="#b7f24a"/>
+  <circle cx="615" cy="478" r="13" fill="#3d6b0e"/><circle cx="588" cy="512" r="9" fill="#3d6b0e"/><circle cx="642" cy="508" r="7" fill="#3d6b0e"/>
+ </g>
+ <ellipse cx="455" cy="325" rx="40" ry="20" fill="#fff" opacity=".6" transform="rotate(-30 455 325)"/>
+ <g clip-path="url(#front)">
+  <ellipse cx="512" cy="410" rx="250" ry="60" fill="none" stroke="#b8740a" stroke-width="26" transform="rotate(-18 512 410)"/>
+  <ellipse cx="512" cy="410" rx="250" ry="60" fill="none" stroke="url(#ring)" stroke-width="16" transform="rotate(-18 512 410)"/>
+ </g>
+</g>
+<!-- estrella superior -->
+<path filter="url(#glow)" d="M512 40 l22 46 50 6 -37 34 10 50 -45 -25 -45 25 10 -50 -37 -34 50 -6z" fill="url(#gold)" stroke="#2a1a05" stroke-width="7" stroke-linejoin="round"/>
+<!-- espadas cruzadas detrás -->
+<!-- título -->
+<g filter="url(#sh)" font-family="P" text-anchor="middle">
+ <text x="512" y="868" font-size="150" fill="#fff" stroke="#0a0e1e" stroke-width="22" paint-order="stroke" letter-spacing="2">GALACTIC</text>
+ <text x="512" y="868" font-size="150" fill="url(#steel)" opacity=".0">GALACTIC</text>
+ <text x="512" y="972" font-size="104" fill="#7fe7ff" stroke="#0a0e1e" stroke-width="18" paint-order="stroke" letter-spacing="4">SURVIVORS</text>
+</g>
+</svg>
+<script>const g=document.getElementById('stars');let s=7;const r=()=>(s=Math.imul(s,1664525)+1013904223>>>0)/4294967296;for(let i=0;i<90;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',r()*1024);c.setAttribute('cy',r()*1024);c.setAttribute('r',r()*2.4+.4);c.setAttribute('opacity',r()*.7+.2);g.appendChild(c)}</script>
+</body></html>
